@@ -119,14 +119,14 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        alert('📡 Handshaking with Dreamworth credential vault...');
+       // alert('📡 Handshaking with Dreamworth credential vault...');
 
         sb.auth.signInWithPassword({ email: email, password: password })
             .then(function (result) {
                 if (result.error) {
                     alert('🔒 Access Denied: ' + result.error.message);
                 } else {
-                    alert('✅ Authentication Verified. Access Granted.');
+                   // alert('✅ Authentication Verified. Access Granted.');
                     loginContainer.classList.add('hidden');
                     masterHub.classList.remove('hidden');
                 }
