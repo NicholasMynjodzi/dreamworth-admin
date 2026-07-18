@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     // --------------------------------------------------------
-    // 7. INBOX READ SYSTEM (CUSTOMER CONTACTS)
+    // 7. INBOX READ SYSTEM (CUSTOMER CONTACTS & CRM UPGRADE)
     // --------------------------------------------------------
     function fetchLiveContacts() {
         var listContainer = document.querySelector('.contact-list');
@@ -356,6 +356,10 @@ document.addEventListener('DOMContentLoaded', function () {
                         month: 'short', day: 'numeric', hour: '2-digit', minute:'2-digit'
                     });
 
+                    // CRM Logic: Check status and assign colors
+                    var isResolved = contact.status === 'Resolved';
+                    var badgeColor = isResolved ? '#2ec4b6' : '#ff4a4a'; // Teal for resolved, Red for new
+
                     var item = document.createElement('div');
                     item.className = 'dashboard-row';
                     item.style.marginBottom = '16px';
@@ -365,12 +369,21 @@ document.addEventListener('DOMContentLoaded', function () {
                     item.style.borderRadius = '8px';
 
                     item.innerHTML = 
+                        '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">' +
+                            '<span style="font-size: 10px; background: ' + badgeColor + '15; color: ' + badgeColor + '; padding: 4px 10px; border-radius: 4px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border: 1px solid ' + badgeColor + '30;">' +
+                                (contact.status || 'New') +
+                            '</span>' +
+                            (!isResolved ? 
+                                '<button onclick="resolveMessage(' + contact.id + ')" style="background: transparent; border: 1px solid #2ec4b6; color: #2ec4b6; font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all 0.2s;">Mark Resolved</button>' 
+                                : '<span style="font-size: 12px; color: #8a8f98;">Archived</span>'
+                            ) +
+                        '</div>' +
                         '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">' +
                             '<h4 style="color:#ffffff; margin:0; font-size:16px;">' + contact.name + '</h4>' +
                             '<span style="font-size:11px; color:#8a8f98;">' + dateStr + '</span>' +
                         '</div>' +
                         '<p style="color:#2ec4b6; margin:0 0 10px 0; font-size:12px; font-weight:500;">Email: ' + contact.email + '</p>' +
-                        '<p style="color:#e1e4ea; font-size:14px; line-height:1.6; margin:0;">' + contact.message + '</p>';
+                        '<p style="color:#e1e4ea; font-size:14px; line-height:1.6; margin:0; background: #0a0b0d; padding: 14px; border-radius: 8px; border-left: 3px solid ' + badgeColor + '; font-style: italic;">"' + contact.message + '"</p>';
                     
                     listContainer.appendChild(item);
                 });
@@ -379,6 +392,22 @@ document.addEventListener('DOMContentLoaded', function () {
                 listContainer.innerHTML = '<p style="padding:24px;color:#ff4a4a;">Mail client error: ' + err.message + '</p>';
             });
     }
+
+    // CRM Logic: Database update for resolving messages
+    window.resolveMessage = function(messageId) {
+        if (!sb) { alert('❌ Storage engine not responding.'); return; }
+
+        sb.from('contacts')
+          .update({ status: 'Resolved' })
+          .eq('id', messageId)
+          .then(function (result) {
+              if (result.error) throw result.error;
+              fetchLiveContacts(); // Soft re-fetch to animate visual changes instantly!
+          })
+          .catch(function (err) {
+              alert("❌ Action blocked by database layer: " + err.message);
+          });
+    };
 
     // --------------------------------------------------------
     // 8. CONTACT CHANNELS MANAGER
