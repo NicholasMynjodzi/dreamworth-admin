@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dreamworth Stores — Admin Control Panel</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. AUTHENTICATION SHIELD -->
+    <div class="admin-login-container">
+        <div class="login-box">
+            <div class="login-logo">DREAMWORTH</div>
+            <h2>Admin Authentication</h2>
+            <p class="login-subtitle">Enter secure credentials to access the Dreamworth management platform.</p>
+            <div id="login-form-div">
+                <div class="input-group">
+                    <label for="login-email">Secure Email</label>
+                    <input type="email" id="login-email" placeholder="admin@dreamworthstores.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••••••" required>
+                </div>
+                <button type="button" id="execute-login-btn" class="login-submit-btn">Unlock Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. CENTRAL DASHBOARD HUB -->
+    <div class="admin-dashboard-container hidden">
+        <h1>Dreamworth Master Dashboard</h1>
+        
+        <div class="dashboard-row">
+            <h3>🏷️ Price & Product Manager</h3>
+            <p>Review active listings, rename items, and update prices live across the storefront.</p>
+            <button id="nav-row1-btn">Manage Active Items</button>
+        </div>
+
+        <div class="dashboard-row">
+            <h3>➕ Inventory Expansion</h3>
+            <p>Upload a brand new luxury piece, set pricing, and allocate its store category.</p>
+            <button id="nav-row2-btn">Add New Product</button>
+        </div>
+
+        <div class="dashboard-row">
+            <h3>📩 Customer Inquiries</h3>
+            <p>Read customer messages, review suggestions, and manage direct touchpoints.</p>
+            <button id="nav-row3-btn">View Inquiries</button>
+        </div>
+
+        <div class="dashboard-row">
+            <h3>⚙️ Contact Channels</h3>
+            <p>Update links and numbers for WhatsApp, Instagram, TikTok, Facebook, and direct calls.</p>
+            <button id="nav-row4-btn">Manage Contacts</button>
+        </div>
+    </div>
+
+    <!-- 3. VIEW 1: PRICE & PRODUCT MANAGER -->
+    <div class="admin-manager-container hidden">
+        <button class="back-btn back-btn-row1">← Back to Dashboard</button>
+        <h2>🏷️ Price & Product Manager</h2>
+        <p class="form-subtitle">Modify storefront item names, adjust prices, or permanently delete inventory.</p>
+        <div class="product-list"></div>
+    </div>
+
+    <!-- 4. VIEW 2: ADD NEW PRODUCT -->
+    <div class="admin-form-container hidden">
+        <button class="back-btn back-btn-row2">← Back to Dashboard</button>
+        <h2>➕ Add New Product</h2>
+        <p class="form-subtitle">Fill in the collection specs below to launch your item live onto the storefront.</p>
+        <div id="product-upload-form-div">
+            <div class="input-group">
+                <label for="product-name">Product Name</label>
+                <input type="text" id="product-name" placeholder="e.g., Premium Silhouette Shorts" required>
+            </div>
+            <div class="input-group">
+                <label for="product-price">Price (ZMW)</label>
+                <input type="number" id="product-price" placeholder="e.g., 450.00" step="0.01" required>
+            </div>
+            <div class="input-group">
+                <label for="product-desc">Product Description</label>
+                <textarea id="product-desc" rows="4" placeholder="Describe materials, texture, or fit..." required></textarea>
+            </div>
+            <div class="input-group">
+                <label for="product-category">Storefront Collection</label>
+                <select id="product-category" required>
+                    <option value="" disabled selected>Select target collection...</option>
+                    <option value="apparel">Apparel</option>
+                    <option value="tech">Tech & Devices</option>
+                    <option value="home">Home & Lifestyle</option>
+                    <option value="lifestyle">Lifestyle</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="product-image">Product Image Asset</label>
+                <input type="file" id="product-image" accept="image/*" required>
+            </div>
+            <button type="button" id="execute-upload-btn" class="submit-btn">Publish to Dreamworth</button>
+        </div>
+    </div>
+
+    <!-- 5. VIEW 3: CUSTOMER INQUIRIES -->
+    <div class="admin-contacts-container hidden">
+        <button class="back-btn back-btn-row3">← Back to Dashboard</button>
+        <h2>📩 Customer Inquiries</h2>
+        <p class="form-subtitle">Review active communications, order questions, and buyer feedback.</p>
+        <div class="contact-list"></div>
+    </div>
+
+    <!-- 6. VIEW 4: CONTACT CHANNELS MANAGER -->
+    <div class="admin-settings-container hidden">
+        <button class="back-btn back-btn-row4">← Back to Dashboard</button>
+        <h2>⚙️ Contact Channels</h2>
+        <p class="form-subtitle">Ensure storefront links point directly to your current social and phone routes.</p>
+        <div id="settings-form-div">
+            <div class="input-group">
+                <label for="setting-whatsapp">WhatsApp Line (Include Country Code)</label>
+                <input type="text" id="setting-whatsapp" placeholder="e.g., +260971234567">
+            </div>
+            <div class="input-group">
+                <label for="setting-instagram">Instagram Profile URL</label>
+                <input type="text" id="setting-instagram" placeholder="e.g., https://instagram.com/dreamworth">
+            </div>
+            <div class="input-group">
+                <label for="setting-tiktok">TikTok Profile URL</label>
+                <input type="text" id="setting-tiktok" placeholder="e.g., https://tiktok.com/@dreamworth">
+            </div>
+            <div class="input-group">
+                <label for="setting-facebook">Facebook Page URL</label>
+                <input type="text" id="setting-facebook" placeholder="e.g., https://facebook.com/dreamworth">
+            </div>
+            <div class="input-group">
+                <label for="setting-phone">Store Call Hotline</label>
+                <input type="text" id="setting-phone" placeholder="e.g., +260971234567">
+            </div>
+            <div class="input-group">
+                <label for="setting-email">Support Email Address</label>
+                <input type="email" id="setting-email" placeholder="e.g., contact@dreamworthstores.com">
+            </div>
+            <button type="button" id="execute-settings-btn" class="submit-btn">Synchronize Contact Details</button>
+        </div>
+    </div>
+
+    <!-- CDN dependency and local logic script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>

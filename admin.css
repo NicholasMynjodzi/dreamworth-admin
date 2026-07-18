@@ -1,0 +1,329 @@
+/* ============================================================
+   DREAMWORTH STORES — SYSTEM CONTROL VISUAL STYLING
+   Aesthetic Dark UI Framework targeting high density mobile displays
+   ============================================================ */
+
+:root {
+    --bg-primary: #0a0b0d;
+    --bg-surface: #101114;
+    --bg-card: #14161a;
+    --text-primary: #ffffff;
+    --text-secondary: #8a8f98;
+    --text-muted: #535760;
+    --accent: #2ec4b6;
+    --accent-glow: rgba(46, 196, 182, 0.15);
+    --border-color: #22252a;
+    --error: #ff4a4a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* HELPER STYLES */
+.hidden {
+    display: none !important;
+}
+
+/* AUTHENTICATION SHIELD LAYOUT */
+.admin-login-container {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 10vh;
+}
+
+.login-box {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 32px 24px;
+    text-align: center;
+}
+
+.login-logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+}
+
+.login-box h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+/* CONTROL LAYOUT FOR FORMS & PANELS */
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 14px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.input-group select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+.login-submit-btn,
+.submit-btn {
+    width: 100%;
+    background-color: var(--accent);
+    color: #000000;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.login-submit-btn:active,
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+/* CENTRAL HUB LAYOUT */
+.admin-dashboard-container,
+.admin-manager-container,
+.admin-form-container,
+.admin-contacts-container {
+    width: 100%;
+    max-width: 600px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+h1 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.form-subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+/* NAVIGATION ROWS / CARDS */
+.dashboard-row {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+}
+
+.dashboard-row:hover {
+    border-color: var(--text-muted);
+}
+
+.dashboard-row h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.dashboard-row p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.dashboard-row button {
+    background-color: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.dashboard-row button:active {
+    background-color: var(--accent);
+    color: #000000;
+}
+
+/* GENERAL CONTROL NAVIGATION BUTTONS */
+.back-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    color: var(--text-primary);
+}
+
+/* DATA INVENTORY LISTING LAYOUT */
+.product-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.product-list-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-details {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 60%;
+}
+
+.item-thumbnail {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-primary);
+}
+
+.item-details h4 {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.item-id {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.item-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.price-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0 8px;
+}
+
+.price-input-wrapper span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-right: 4px;
+}
+
+.price-edit-input {
+    width: 64px;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    padding: 8px 0;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    text-align: right;
+}
+
+.save-price-btn {
+    background-color: var(--accent);
+    color: #000000;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.save-price-btn:active {
+    transform: scale(0.95);
+}
